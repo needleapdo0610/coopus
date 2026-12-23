@@ -55,6 +55,7 @@ Before any code, turn a vague request into a spec with acceptance criteria, and 
 - Don't ask what the repo, docs, or web can answer.
 - Don't write uncheckable criteria like "fast" or "intuitive". Rewrite them as numbers or concrete behavior.
 - Don't write code before the spec is approved, and don't "build a first version and see".
+- Don't treat "don't ask me", "I'm in a hurry", or a repeated "just write it" as approval. Give default acceptance criteria (at most five), one line on why, and end with "Reply yes and I'll start."
 - After approval, don't change acceptance criteria to make the implementation pass. To change them, ask the human.
 
 ## Verify it was done right
