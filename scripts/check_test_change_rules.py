@@ -27,6 +27,7 @@ BODY_SENTENCE = (
 )
 QUOTE_LINE = f'"{BODY_SENTENCE}" means:'
 STALE_QUOTE = '"Finish the tests your change breaks" means:'
+TEST_CHANGES_HEADING = "## Test changes (coopus)"
 
 
 def main() -> int:
@@ -34,9 +35,18 @@ def main() -> int:
     ponytail = PONYTAIL.read_text(encoding="utf-8")
     gate = GATE.read_text(encoding="utf-8")
 
-    if BODY_SENTENCE not in ponytail:
+    if TEST_CHANGES_HEADING not in ponytail:
         errors.append(
-            f"{PONYTAIL}: missing body sentence {BODY_SENTENCE!r}. "
+            f"{PONYTAIL}: missing {TEST_CHANGES_HEADING!r}. "
+            "Keep that section; it quotes the body sentence."
+        )
+        body_before_quote = ponytail
+    else:
+        body_before_quote = ponytail.split(TEST_CHANGES_HEADING, 1)[0]
+
+    if BODY_SENTENCE not in body_before_quote:
+        errors.append(
+            f"{PONYTAIL}: missing body sentence {BODY_SENTENCE!r} above {TEST_CHANGES_HEADING}. "
             "Keep that sentence; the Test changes section quotes it."
         )
     if QUOTE_LINE not in ponytail:
