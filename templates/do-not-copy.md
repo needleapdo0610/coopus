@@ -9,4 +9,3 @@ AI 寫 code 前會先查這份清單。列在這裡的路徑，不能當範本�
 
 | Path | Why not | Use instead |
 |------|---------|-------------|
-| src/legacy/api.ts | No error handling, swallows failures | src/lib/http.ts |
