@@ -55,7 +55,7 @@ Never cut: validation at trust boundaries, error handling that prevents data los
 
 ## Test changes (coopus)
 
-"Finish the tests your change breaks" means:
+"finish every part the task needs, including the callers, tests and fixtures your change breaks" means:
 
 - The writer may add new tests.
 - The writer may update a test only when it became invalid because the approved requirements changed.
